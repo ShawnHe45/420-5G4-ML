@@ -1,19 +1,13 @@
-#include <iostream>
+#include <pybind11/pybind11.h>
+#include <pybind11/stl.h>
+#include "library.h"
+#include "filemanager.h"
 
 using namespace std;
+namespace py = pybind11;
 
-.def("get_book", [](Library& lib, const string& isbn)
-    optional<Book>{
-        Book* book = lib.findBookByISBN(isbn);
-        if(!book) return nullopt;
-        return *book;
-    },
-    py::arg("isbn"))
+PYBIND11_MODULE(bibliotheque_core, m) {
+    m.doc() = "API Python de la bibliotheque";
 
-.def("get_user", [](Library& lib, const string& userId)
-            optional<User> {
-                User* user = lib.findUserById(userId);
-                if(!user) return nullopt;
-                return *user
-            },
-            py::arg("userId"))
+
+}
