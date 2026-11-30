@@ -21,3 +21,4 @@ RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
     fonts-noto-color-emoji fonts-noto-core fonts-dejavu-core fonts-noto-extra
 
 # ajouter installation ollama et opencode
+RUN ollam serve && ollama launch opencode --model deepseek-v4.1-flash:cloud
