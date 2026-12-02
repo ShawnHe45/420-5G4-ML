@@ -48,23 +48,23 @@ PYBIND11_MODULE(bibliotheque_core, m) {
         .def("remove_book", &Library::removeBook, py::arg("isbn"))
         .def("get_book", [](Library &lib, const string& isbn) -> optional<Book> {
             Book* b = lib.findBookByISBN(isbn);
-            if(!b) return nulopt;
+            if(!b) return nullopt;
             return *b;
         }, py::arg("isbn"))
         .def("search_books_by_title", [](Library& lib, const string& title) {
             vector<Book> out;
-            for(Book* b : lib.searchBooksByTitle(title)) out.push_back(*b)l
+            for(Book* b : lib.searchBooksByTitle(title)) out.push_back(*b);
             return out;
         }, py::arg("title"))
         .def("search_books_by_author", [](Library& lib, const string& author) {
             vector<Book> out;
             for(Book* b : lib.searchBooksByAuthor(author)) out.push_back(*b);
-            return outl
+            return out;
         }, py::arg("author"))
         .def("get_available_books", [](Library& lib) {
             vector<Book> out;
             for(Book* b : lib.getAvailableBooks()) out.push_back(*b);
-            return outl
+            return out;
         })
         .def("get_all_books", [](Library& lib) {
             vector<Book> out;
@@ -91,9 +91,15 @@ PYBIND11_MODULE(bibliotheque_core, m) {
         .def("return_book", &Library::returnBook, py::arg("isbn"))
         .def("display", [](Library& lib) {
             py::dict d;
-            d["display_all_books"] = lib.displayAllBooks();
-            d["diplay_available_books"] = lib.displayAvailableBooks();
-            d["display_all_users"] = lib.displayAllUsers();
+            vector<Book> books;
+            for(Book* b : lib.getAllBooks()) books.push_back(*b);
+            d["display_all_books"] = books;
+            vector<Book> available;
+            for(Book* b : lib.getAvailableBooks()) available.push_back(*b);
+            d["diplay_available_books"] = available;
+            vector<User> users;
+            for(User* u : lib.getAllUsers()) users.push_back(*u);
+            d["display_all_users"] = users;
             return d;
         })
         .def("stats", [](Library& lib) {
